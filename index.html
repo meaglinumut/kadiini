@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kadıini Mağarası 3D | BÜMAK Harita Arşivi</title>
+<link rel="stylesheet" href="kadiini.css">
+<link rel="stylesheet" href="kaynaklar.css">
+<link rel="stylesheet" href="kadiini-3d.css">
+</head>
+<body class="viewer">
+<a id="plan" href="kadiini.html">← 2D plan</a>
+<button id="layers" aria-expanded="false" aria-controls="panel">Katmanlar</button>
+<main>
+<canvas id="under"></canvas><canvas id="land"></canvas>
+<canvas id="ink" tabindex="0" aria-label="Kadıini 3D. Ok tuşlarıyla döndürün, artı ve eksiyle yakınlaştırın."></canvas>
+<div id="profileNote" hidden></div>
+<div id="msg">Arazi hazırlanıyor…</div><div id="load" hidden>Uydu yükleniyor…</div>
+</main>
+<nav aria-label="Görünüm"><button id="iso">Arazi</button><button id="topview">Üstten</button><button id="side">Profil</button><button id="modelView">Model</button></nav>
+<button id="compass" title="Kuzeye dön" aria-label="Kuzeye dön">K<svg viewBox="0 0 32 32" width="24" height="24"><g id="needle"><path d="M16 1L7 28L16 23L25 28Z" fill="#003366"/></g></svg></button>
+<aside id="panel" hidden>
+<h1>Kadıini Mağarası 3D</h1>
+<small>Asmaca, Alanya • Antalya<br>2.676 m uzunluk · 61 m derinlik</small>
+<div id="tools"><button id="home">Tüm alan</button><button id="full">Tam ekran</button><button id="info">Bilgi</button></div>
+<div id="zoom-panel"><button id="minus" aria-label="Uzaklaştır">−</button>
+<input id="zoom-slider" aria-label="Yakınlaştırma" type="range" min="0" max="1000">
+<button id="plus" aria-label="Yakınlaştır">+</button><output id="zoom-value"></output></div>
+<div id="surface" role="group" aria-label="Yüzey görünümü"></div>
+<label for="opacity">Arazi opaklığı <span id="value"></span></label><input id="opacity" type="range" min="0" max="100" value="100">
+<label><input type="checkbox" id="cave" checked>Mağarayı göster</label>
+<label><input type="checkbox" id="xray" checked>Arazi arkasını göster</label>
+<div id="options"></div>
+</aside>
+<div id="scale"></div><small id="note">Sürükle · Tekerlekle yakınlaştır · İstasyona tıkla</small>
+<section id="tip" hidden><button aria-label="Bilgiyi kapat">×</button><div id="details"></div></section>
+<dialog id="help"><button aria-label="Kapat">×</button><h2>Kadıini Mağarası 3D</h2>
+<p>Mağarayı araziden ayrı incelemek için Model’e tıklayın. LRUD modeli, ölçüm hattı boyunca sol, sağ, tavan ve taban mesafelerinden oluşturuldu.</p>
+<p>Döndürmek için sürükleyin. Kaydırmak için sağ tuşu veya iki parmağınızı kullanın. Kotları görmek için bir istasyona tıklayın.</p>
+<p>Profil, KB–GD doğrultusundaki düşey kesiti gösterir. Yatay uzaklık girişten ölçülür. Yüzey etiketi, en uzak noktadan arazi yüzeyine kadar olan düşey mesafeyi gösterir.</p>
+<p>AKÜMAK planı ve ölçüm verileri · 360 istasyon. Yatay ve düşey ölçek 1:1. Giriş referansı 36,5858889° K, 32,0780861° D.</p>
+<a href="Kadiini_LRUD_3B.glb" download>Özgün 3D modeli indir (GLB · 37 MB)</a>
+</dialog>
+<section id="credits" aria-labelledby="sources-title" tabindex="0">
+<div class="team">
+<div class="source"><h2 id="sources-title">Kaynaklar</h2>
+<p>Ölçüm · AKÜMAK, Eylül 2020. Çizim · Deniz Can Çay.</p>
+<p>Ölçüme katılanlar (Kaan Deniz, Umut Özten, İbrahim Yener, Hüseyin Üstündağ, Lütfü Bayçöl, Deniz Can Çay, Buğra Demirkıran, Uğur Mumcu Akkaya, Saliha Sayraç, Yiğit Ahmet Sayan)</p></div>
+<img src="akumak.png" alt="AKÜMAK · Akdeniz Üniversitesi Mağaracılık Kulübü" width="72" height="72">
+</div>
+<p class="author">Veri derleme ve 2D/3D görüntüleyiciler · <strong>Umut Nuri Erdoğan</strong></p>
+</section>
+<script src="kadiini-3d.js"></script>
+</body>
+</html>

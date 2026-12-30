@@ -1,0 +1,51 @@
+body{margin:0;color:#142b3d;overflow:hidden;font:15px "Courier New",monospace;background:white}
+[hidden]{display:none!important}
+button,#plan{font:inherit;font-weight:bold;cursor:pointer;border:1px solid #526772;background:white;color:#003366;padding:6px 9px;border-radius:0}
+button:hover,button:focus-visible,button[aria-pressed=true],#plan{background:#003366;color:#fff}
+#plan,#layers,nav{position:fixed;top:10px;height:36px;z-index:1003}
+#plan{left:10px;border:2px solid #000;font-size:16px;text-decoration:none;padding:7px 10px;min-width:138px;text-align:center}
+#layers{left:155px}
+nav{display:flex;gap:4px;left:286px}
+#panel{width:253px;max-height:calc(100dvh - var(--credits) - 66px);overflow:auto;font-size:14px;line-height:1.35;scrollbar-width:thin}
+h1,h2,h3{font-size:18px;margin:0 0 3px;color:#003366}
+h3{font-size:16px}
+small{font-size:12px}
+#tools,#surface,#zoom-panel{display:flex;align-items:center;gap:5px;margin:9px 0}
+#panel button{padding:4px 6px;font-size:13px}
+#surface button{flex:1;font-size:14px}
+#zoom-panel{position:static;border:0;border-block:1px solid #aaa;margin:10px 0;padding:8px 0;font-size:14px}
+#zoom-slider{width:101px}
+#panel label{cursor:pointer;margin:5px 0;display:flex;align-items:center;gap:3px}
+input{accent-color:#003366;cursor:pointer}
+#opacity{width:100%;margin:0}
+#value{margin-left:auto}
+#options i{height:10px;flex:0 0 10px;margin-right:3px;outline:1px solid #415160}
+#options .dot{border-radius:50%}
+#options .dash{height:3px}
+hr{border:0;border-top:1px solid #bbb;margin:9px 0}
+main{position:fixed;inset:55px 0 calc(var(--credits) + 42px);background:white}
+@media(min-width:761px){body.open main{left:273px}body.open #note{left:290px}}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#ink{cursor:grab}#ink:active{cursor:grabbing}
+#compass{position:fixed;right:12px;top:8px;padding:2px 5px;border:0;background:#fff;color:#003366}
+#compass svg{display:block}
+#note,#scale{position:fixed;bottom:calc(var(--credits) + 12px);color:#003366;background:#fffffff2;pointer-events:none}
+#scale{right:16px;border-bottom:4px solid #003366;text-align:center}
+#note{left:12px;padding:4px}
+#profileNote,#msg,#load{position:absolute;left:12px;top:4px;font-size:12px;background:#fffe;color:#003366;padding:4px;pointer-events:none}
+#msg{left:50%;top:50%;transform:translate(-50%,-50%)}
+#tip,dialog{background:#fff;border:1px solid #456;box-shadow:3px 3px #00336628;padding:11px;font:14px/1.45 "Courier New",monospace;color:#142b3d}
+#tip{position:fixed;bottom:calc(var(--credits) + 10px);right:12px;width:min(325px,94vw);z-index:1004;max-height:43dvh;overflow:auto}
+#tip button,dialog button{float:right}
+#tip p{margin:5px 0;display:flex;justify-content:space-between}
+dialog{width:min(500px,94vw);max-height:85dvh}
+dialog::backdrop{background:#142b3d55}
+dialog a{color:#003366}
+@media(max-width:760px){
+ #note{display:none}
+ nav{top:55px;left:10px;height:33px;font-size:14px;z-index:1000}
+ nav button{padding:4px 7px}
+ main{top:92px}
+ #panel{z-index:1002}
+}
+@media(max-height:480px){#tip{max-height:40dvh}main{bottom:calc(var(--credits) + 22px)}}
